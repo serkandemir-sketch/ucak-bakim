@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'">
+<title>Uçak Bakım</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="lib" class="screen">
+  <header class="top"><h1>Dokümanlar</h1><button id="add" class="text-btn">PDF ekle</button></header>
+  <div class="search"><input id="q" type="search" placeholder="Referans veya başlık (ör. 54-10-01)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Referans veya başlık ara"></div>
+  <div id="aircraft" class="chips" role="group" aria-label="Uçak tipi"></div>
+  <div id="manual" class="chips" role="group" aria-label="El kitabı"></div>
+  <div id="list"></div>
+</main>
+<main id="portals" class="screen" hidden>
+  <header class="top"><h1>Portallar</h1></header>
+  <div id="portal-list"></div>
+</main>
+<nav id="tabs">
+  <button data-tab="lib" aria-current="page"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Dokümanlar</button>
+  <button data-tab="portals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Portallar</button>
+</nav>
+<section id="viewer" hidden>
+  <header>
+    <button id="v-back" class="icon" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="v-title"><strong id="v-ref"></strong><span id="v-name"></span></div>
+    <button id="v-find" class="icon" aria-label="Dokümanda ara"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg></button>
+    <button id="v-more" class="icon" aria-label="Doküman bilgisi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+  </header>
+  <div id="v-rev"></div>
+  <form id="v-search" hidden><input id="v-q" type="search" placeholder="Dokümanda ara" autocomplete="off" aria-label="Dokümanda ara"><span id="v-count" aria-live="polite"></span><button type="button" id="v-prev" class="icon" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button id="v-next" class="icon" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></form>
+  <div id="v-scroll"><div id="v-pages"></div></div>
+  <footer><button id="v-out" aria-label="Uzaklaştır">−</button><span id="v-page"></span><button id="v-in" aria-label="Yakınlaştır">+</button></footer>
+</section>
+<div id="sheet-bg" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

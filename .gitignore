@@ -1,0 +1,6 @@
+node_modules/
+*.pdf
+*.xlsx
+*.jks
+*.apk
+parola.txt

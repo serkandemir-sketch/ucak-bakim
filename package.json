@@ -1,0 +1,16 @@
+{
+  "name": "ucak-bakim",
+  "productName": "Uçak Bakım",
+  "version": "0.1.0",
+  "description": "Referans seçince bakım dokümanını doğrudan PDF olarak açan Android uygulaması",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^6.5.438"
+  }
+}
