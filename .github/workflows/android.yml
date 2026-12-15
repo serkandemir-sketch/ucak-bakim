@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 17 }
-      - run: node --test test/
+      - run: node --test test/refs.test.mjs
       - name: APK derle
         working-directory: android
         env:

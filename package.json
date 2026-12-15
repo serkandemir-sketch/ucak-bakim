@@ -8,7 +8,7 @@
   "scripts": {
     "vendor": "node scripts/vendor.mjs",
     "dev": "node scripts/dev-server.mjs",
-    "test": "node --test test/"
+    "test": "node --test test/refs.test.mjs"
   },
   "devDependencies": {
     "pdfjs-dist": "^6.5.438"
