@@ -12,7 +12,7 @@ adb shell am start -W -n $P/.MainActivity
 waitfor "Henüz doküman yok"; shot 1-bos
 tap "Portallar"; waitfor "w3.airbus.com"; shot 2-portallar
 tap "Chrome’da aç"; sleep 6; shot 3-chrome
-adb shell dumpsys activity activities | grep -E "ResumedActivity" | tee /dev/stderr | grep -q com.android.chrome
+TOP=$(adb shell dumpsys activity activities | grep ResumedActivity || true); echo "$TOP"; [[ "$TOP" == *com.android.chrome* ]]
 node scripts/sample-pdf.mjs a.pdf 54-10-01 "ALLOWABLE DAMAGE 1" "54-10-02"
 node scripts/sample-pdf.mjs b.pdf 54-10-02 "IDENTIFICATION 1" "54-10-01"
 adb push a.pdf /sdcard/Download/lya.pdf; adb shell touch /sdcard/Download/lya.pdf
